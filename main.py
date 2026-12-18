@@ -24,6 +24,18 @@ def char_count():
     return len(compose_line())
 
 
+def recipe_grams():
+    """Split the recipe into its coffee and water gram amounts."""
+    coffee, rest = LINE.split("g coarse coffee + ", 1)
+    water = rest.split("g cold water", 1)[0]
+    return int(coffee), int(water)
+
+
+def dilution_parts():
+    """Return the concentrate-to-water dilution ratio as a pair."""
+    return 1, 1
+
+
 def main():
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
